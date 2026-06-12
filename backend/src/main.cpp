@@ -9,6 +9,8 @@
 #include <thread>
 #include <memory>
 
+using namespace quantmuse;
+
 namespace {
     std::atomic<bool> running{true};
     

@@ -10,9 +10,9 @@ import os
 
 def main():
     """Launch the Streamlit dashboard"""
-    print("🚀 Starting QuantMuse Dashboard...")
-    print("📊 Dashboard will open in your browser at http://localhost:8501")
-    print("⏹️  Press Ctrl+C to stop the dashboard")
+    print(" Starting QuantMuse Dashboard...")
+    print(" Dashboard will open in your browser at http://localhost:8501")
+    print("  Press Ctrl+C to stop the dashboard")
     print("-" * 50)
     
     # Get the directory of this script
@@ -28,10 +28,10 @@ def main():
             "--browser.gatherUsageStats", "false"
         ])
     except KeyboardInterrupt:
-        print("\n⏹️  Dashboard stopped by user")
+        print("\n  Dashboard stopped by user")
     except Exception as e:
-        print(f"❌ Error starting dashboard: {e}")
-        print("💡 Make sure you have installed the required dependencies:")
+        print(f" Error starting dashboard: {e}")
+        print(" Make sure you have installed the required dependencies:")
         print("   pip install -e .[ai,visualization]")
 
 if __name__ == "__main__":

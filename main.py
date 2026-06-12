@@ -1,5 +1,5 @@
 """
-main.py — QuantMuse Orchestrator
+main.py  QuantMuse Orchestrator
 =================================
 Author : Kiran
 Project: QuantMuse
@@ -48,7 +48,7 @@ SERVER_PORT: int = 8000
 
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(name)s — %(message)s",
+    format="%(asctime)s [%(levelname)s] %(name)s  %(message)s",
     stream=sys.stdout,
 )
 logger = logging.getLogger("quantmuse.main")
@@ -111,7 +111,7 @@ async def main_loop(symbols: List[str]) -> None:
         frames = get_historical(symbols, period=HISTORICAL_PERIOD, interval=HISTORICAL_INTERVAL)
     except DataFetchError as exc:
         logger.error("Failed to fetch historical data: %s", exc)
-        logger.error("Exiting — check your internet connection and try again.")
+        logger.error("Exiting  check your internet connection and try again.")
         return
 
     logger.info("Fetched data for: %s", list(frames.keys()))

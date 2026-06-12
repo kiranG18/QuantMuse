@@ -686,5 +686,9 @@ def start_server_thread(host: str = "0.0.0.0", port: int = 8000) -> threading.Th
     logger.info("FastAPI server starting on http://%s:%d", host, port)
     return t
 
+# Expose a default app instance for uvicorn CLI
+default_server = APIServer()
+app = default_server.app
+
 if __name__ == "__main__":
     start_server(debug=True)

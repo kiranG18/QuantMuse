@@ -26,7 +26,7 @@ def setup_logging():
 
 def demo_nlp_processing():
     """Demonstrate NLP text processing"""
-    print("🔍 NLP Processing Demo")
+    print(" NLP Processing Demo")
     print("=" * 50)
     
     # Initialize processor
@@ -40,7 +40,7 @@ def demo_nlp_processing():
         "Market volatility increases as investors react to Fed policy changes"
     ]
     
-    print("📝 Processing sample texts:")
+    print(" Processing sample texts:")
     for i, text in enumerate(sample_texts, 1):
         print(f"\n{i}. Original text: {text}")
         
@@ -54,7 +54,7 @@ def demo_nlp_processing():
 
 def demo_sentiment_factor():
     """Demonstrate sentiment factor generation"""
-    print("\n📊 Sentiment Factor Generation Demo")
+    print("\n Sentiment Factor Generation Demo")
     print("=" * 50)
     
     # Initialize sentiment calculator
@@ -69,7 +69,7 @@ def demo_sentiment_factor():
         'source': ['news', 'twitter', 'reddit'] * 16 + ['news', 'twitter']
     })
     
-    print("📈 Generating sentiment factors:")
+    print(" Generating sentiment factors:")
     
     # Calculate factors
     factors = sentiment_calculator.calculate_sentiment_factors(sentiment_data)
@@ -84,7 +84,7 @@ def demo_sentiment_factor():
 
 def demo_market_analysis():
     """Demonstrate market sentiment analysis"""
-    print("\n🎯 Market Analysis Demo")
+    print("\n Market Analysis Demo")
     print("=" * 50)
     
     dates = pd.date_range('2024-01-01', periods=30, freq='D')
@@ -113,7 +113,7 @@ def demo_market_analysis():
         'volume': np.random.randint(100, 1000, 30 * len(symbols))
     })
     
-    print("📊 Market Analysis Results:")
+    print(" Market Analysis Results:")
     
     # Calculate market sentiment
     sentiment_calculator = SentimentFactorCalculator()
@@ -130,7 +130,7 @@ def demo_market_analysis():
 
 def demo_strategy_integration():
     """Demonstrate integration with trading strategies"""
-    print("\n⚙️ Strategy Integration Demo")
+    print("\n Strategy Integration Demo")
     print("=" * 50)
     
     # Mock factor data
@@ -148,7 +148,7 @@ def demo_strategy_integration():
         'close': np.random.uniform(100, 500, 125)
     })
     
-    print("🔗 Sentiment Factor & Strategy Integration:")
+    print(" Sentiment Factor & Strategy Integration:")
     
     # Get sentiment factors
     sentiment_factors = factor_data[factor_data['factor_name'].str.contains('sentiment')]
@@ -179,7 +179,7 @@ def main():
     """Main execution entry point"""
     setup_logging()
     
-    print("🚀 LLM & NLP Extension Module Demo")
+    print(" LLM & NLP Extension Module Demo")
     print("=" * 60)
     
     try:
@@ -188,15 +188,15 @@ def main():
         demo_market_analysis()
         demo_strategy_integration()
         
-        print("\n✅ Demo complete!")
-        print("\n📋 Feature Summary:")
-        print("  • NLP Text Processing: Clean, tokenize, keywords extraction, sentiment mapping")
-        print("  • Sentiment Factor Generation: Momentum, volatility, volume, consensus")
-        print("  • Market Analysis: Aggregate sentiment, ticker sentiment, trend indicators")
-        print("  • Strategy Integration: Weights allocation, signal generator mapping")
+        print("\n Demo complete!")
+        print("\n Feature Summary:")
+        print("   NLP Text Processing: Clean, tokenize, keywords extraction, sentiment mapping")
+        print("   Sentiment Factor Generation: Momentum, volatility, volume, consensus")
+        print("   Market Analysis: Aggregate sentiment, ticker sentiment, trend indicators")
+        print("   Strategy Integration: Weights allocation, signal generator mapping")
         
     except Exception as e:
-        print(f"❌ Error during demo execution: {e}")
+        print(f" Error during demo execution: {e}")
         import traceback
         traceback.print_exc()
 

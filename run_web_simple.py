@@ -237,9 +237,9 @@ async def get_system_status():
     }
 
 if __name__ == "__main__":
-    print("🚀 Starting Simple QuantMuse Web Interface...")
-    print("📊 Web interface will be available at http://localhost:8000")
-    print("⏹️  Press Ctrl+C to stop the server")
+    print(" Starting Simple QuantMuse Web Interface...")
+    print(" Web interface will be available at http://localhost:8000")
+    print("  Press Ctrl+C to stop the server")
     print("-" * 50)
     
     uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info") 

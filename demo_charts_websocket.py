@@ -30,7 +30,7 @@ def setup_logging():
 
 def generate_sample_data():
     """Generate sample market data"""
-    print("📊 Generating sample data...")
+    print(" Generating sample data...")
     
     # Generate price data
     dates = pd.date_range('2024-01-01', periods=100, freq='D')
@@ -67,7 +67,7 @@ def generate_sample_data():
 
 def demo_plotly_charts():
     """Demonstrate Plotly chart generation"""
-    print("\n📈 Plotly Chart Visualization Demo")
+    print("\n Plotly Chart Visualization Demo")
     print("=" * 50)
     
     market_data = generate_sample_data()
@@ -86,7 +86,7 @@ def demo_plotly_charts():
     # Save charts
     os.makedirs("charts", exist_ok=True)
     candlestick_fig.write_html(f"charts/{symbol}_candlestick.html")
-    print(f"   ✅ Candlestick chart saved to charts/{symbol}_candlestick.html")
+    print(f"    Candlestick chart saved to charts/{symbol}_candlestick.html")
     
     print("2. Creating technical analysis chart...")
     data['sma_20'] = data['close'].rolling(20).mean()
@@ -103,7 +103,7 @@ def demo_plotly_charts():
     )
     
     tech_fig.write_html(f"charts/{symbol}_technical.html")
-    print(f"   ✅ Technical analysis chart saved to charts/{symbol}_technical.html")
+    print(f"    Technical analysis chart saved to charts/{symbol}_technical.html")
     
     print("3. Creating factor analysis chart...")
     factor_calc = FactorCalculator()
@@ -127,7 +127,7 @@ def demo_plotly_charts():
     )
     
     factor_fig.write_html("charts/factor_analysis.html")
-    print("   ✅ Factor analysis chart saved to charts/factor_analysis.html")
+    print("    Factor analysis chart saved to charts/factor_analysis.html")
     
     print("4. Creating portfolio performance chart...")
     portfolio_returns = np.random.normal(0.001, 0.02, len(data.index))
@@ -154,7 +154,7 @@ def demo_plotly_charts():
     )
     
     portfolio_fig.write_html("charts/portfolio_performance.html")
-    print("   ✅ Portfolio performance chart saved to charts/portfolio_performance.html")
+    print("    Portfolio performance chart saved to charts/portfolio_performance.html")
 
 def calculate_rsi(prices, period=14):
     """Calculate RSI indicator"""
@@ -167,19 +167,19 @@ def calculate_rsi(prices, period=14):
 
 async def demo_websocket():
     """Demonstrate real-time WebSocket client feed"""
-    print("\n🌐 WebSocket Connection Demo")
+    print("\n WebSocket Connection Demo")
     print("=" * 50)
     
     real_time_feed = RealTimeDataFeed(exchanges=["binance"])
     
     async def on_tick(tick):
-        print(f"📊 Received {tick.symbol} Price: ${tick.price:.2f} Time: {tick.timestamp}")
+        print(f" Received {tick.symbol} Price: ${tick.price:.2f} Time: {tick.timestamp}")
     
     async def on_snapshot(snapshot):
-        print(f"📈 {snapshot.symbol} Snapshot: O:{snapshot.open:.2f} H:{snapshot.high:.2f} L:{snapshot.low:.2f} C:{snapshot.close:.2f}")
+        print(f" {snapshot.symbol} Snapshot: O:{snapshot.open:.2f} H:{snapshot.high:.2f} L:{snapshot.low:.2f} C:{snapshot.close:.2f}")
     
     async def on_alert(alert):
-        print(f"🚨 Alert Triggered: {alert['symbol']} {alert['alert_type']} Current: {alert['current_value']:.2f}")
+        print(f" Alert Triggered: {alert['symbol']} {alert['alert_type']} Current: {alert['current_value']:.2f}")
     
     real_time_feed.add_tick_callback(on_tick)
     real_time_feed.add_snapshot_callback(on_snapshot)
@@ -188,23 +188,23 @@ async def demo_websocket():
     real_time_feed.set_price_alert("btcusdt", "high", 50000)
     real_time_feed.set_price_alert("btcusdt", "low", 40000)
     
-    print("🔌 Initiating WebSocket connections...")
+    print(" Initiating WebSocket connections...")
     try:
         await real_time_feed.start(symbols=["btcusdt", "ethusdt"])
         
-        print("⏱️ Running for 30 seconds to capture live ticks...")
+        print(" Running for 30 seconds to capture live ticks...")
         await asyncio.sleep(30)
         
         await real_time_feed.stop()
-        print("✅ WebSocket demo complete")
+        print(" WebSocket demo complete")
         
     except Exception as e:
-        print(f"❌ WebSocket connection error: {e}")
-        print("💡 Note: Valid API credentials might be required for live broker endpoints.")
+        print(f" WebSocket connection error: {e}")
+        print(" Note: Valid API credentials might be required for live broker endpoints.")
 
 def demo_matplotlib_charts():
     """Demonstrate Matplotlib visualization backend"""
-    print("\n📊 Matplotlib Visualization Demo")
+    print("\n Matplotlib Visualization Demo")
     print("=" * 50)
     
     try:
@@ -250,7 +250,7 @@ def demo_matplotlib_charts():
         
         plt.tight_layout()
         plt.savefig('charts/matplotlib_candlestick.png', dpi=300, bbox_inches='tight')
-        print("   ✅ Candlestick PNG saved to charts/matplotlib_candlestick.png")
+        print("    Candlestick PNG saved to charts/matplotlib_candlestick.png")
         
         print("3. Creating Technical Indicators chart...")
         fig2, (ax3, ax4) = plt.subplots(2, 1, figsize=(12, 8))
@@ -279,24 +279,24 @@ def demo_matplotlib_charts():
         
         plt.tight_layout()
         plt.savefig('charts/matplotlib_technical.png', dpi=300, bbox_inches='tight')
-        print("   ✅ Technical indicators chart saved to charts/matplotlib_technical.png")
+        print("    Technical indicators chart saved to charts/matplotlib_technical.png")
         
     except ImportError:
-        print("❌ Matplotlib not installed, skipping Matplotlib visualization demo")
+        print(" Matplotlib not installed, skipping Matplotlib visualization demo")
     except Exception as e:
-        print(f"❌ Matplotlib chart creation failed: {e}")
+        print(f" Matplotlib chart creation failed: {e}")
 
 def create_charts_directory():
     """Create charts output directory"""
     if not os.path.exists('charts'):
         os.makedirs('charts')
-        print("📁 Created charts directory")
+        print(" Created charts directory")
 
 async def main():
     """Main execution loop"""
     setup_logging()
     
-    print("🚀 Chart Library & WebSocket Demo")
+    print(" Chart Library & WebSocket Demo")
     print("=" * 60)
     
     create_charts_directory()
@@ -305,18 +305,18 @@ async def main():
         demo_plotly_charts()
         demo_matplotlib_charts()
         
-        print("\n⏭️ Skipping real-time WebSocket demo (requires exchange connection/API credentials)")
-        print("\n✅ Demo run complete!")
-        print("\n📋 Outputs Generated:")
-        print("  • charts/AAPL_candlestick.html - Plotly interactive Candlestick")
-        print("  • charts/AAPL_technical.html - Plotly indicators")
-        print("  • charts/factor_analysis.html - Plotly factors rank overview")
-        print("  • charts/portfolio_performance.html - Portfolio equity curves")
-        print("  • charts/matplotlib_candlestick.png - Matplotlib PNG candlestick")
-        print("  • charts/matplotlib_technical.png - Matplotlib PNG indicators")
+        print("\n Skipping real-time WebSocket demo (requires exchange connection/API credentials)")
+        print("\n Demo run complete!")
+        print("\n Outputs Generated:")
+        print("   charts/AAPL_candlestick.html - Plotly interactive Candlestick")
+        print("   charts/AAPL_technical.html - Plotly indicators")
+        print("   charts/factor_analysis.html - Plotly factors rank overview")
+        print("   charts/portfolio_performance.html - Portfolio equity curves")
+        print("   charts/matplotlib_candlestick.png - Matplotlib PNG candlestick")
+        print("   charts/matplotlib_technical.png - Matplotlib PNG indicators")
         
     except Exception as e:
-        print(f"❌ Error during demo execution: {e}")
+        print(f" Error during demo execution: {e}")
         import traceback
         traceback.print_exc()
 

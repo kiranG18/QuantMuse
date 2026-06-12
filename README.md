@@ -1,6 +1,6 @@
 # QuantMuse
 
-QuantMuse is a state-of-the-art dual-language (Python & C++17) quantitative trading dashboard and low-latency gateway designed for learning, analysis, and backtesting.
+QuantMuse is a dual-language (Python & C++17) quantitative trading dashboard and low-latency gateway designed for learning, analysis, and backtesting.
 
 It integrates a high-performance Python analytics and factor model layer with a modular, thread-safe C++ execution and risk management gateway.
 
